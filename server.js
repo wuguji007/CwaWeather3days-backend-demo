@@ -44,7 +44,7 @@ const getCityWeather = async (req, res) => {
     );
 
     // 取得臺灣各縣市鄉鎮的天氣資料 locationData
-    const locationData = response.data.records.Locations.Location[0];
+    const locationData = response.data.records.Locations[0].Location[0].LocationName;
     
 
     if (!locationData) {
@@ -141,7 +141,7 @@ const getCityWeather = async (req, res) => {
 app.get("/", (req, res) => {
   res.json({
     message: "歡迎使用 CWA 天氣預報 API",
-    usage: "/api/weather/city",
+    usage: "/api/weather/:city",
     examples: [
       "/api/weather/臺北市",
       "/api/weather/新竹市",
@@ -149,7 +149,7 @@ app.get("/", (req, res) => {
       "/api/weather/花蓮縣"
     ],
     endpoints: {
-      city: "/api/weather/city",
+      city: "/api/weather/:city",
       health: "/api/health",
     },
   });

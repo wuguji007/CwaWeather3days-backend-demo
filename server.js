@@ -112,9 +112,6 @@ const getCityWeather = async (req, res) => {
       weatherData.forecasts.push(forecast);
     }
 
-    console.log(weatherData.forecasts);
-    console.log(`[Debug] 資料整理完成，共 ${weatherData.forecasts.length} 筆預報`);
-
 
     res.json({
       success: true,
@@ -144,7 +141,7 @@ const getCityWeather = async (req, res) => {
 app.get("/", (req, res) => {
   res.json({
     message: "歡迎使用 CWA 天氣預報 API",
-    usage: "GET /api/weather/:city",
+    usage: "/api/weather/city",
     examples: [
       "/api/weather/臺北市",
       "/api/weather/新竹市",
@@ -152,7 +149,7 @@ app.get("/", (req, res) => {
       "/api/weather/花蓮縣"
     ],
     endpoints: {
-      city: "/api/weather/:city",
+      city: "/api/weather/city",
       health: "/api/health",
     },
   });
@@ -163,7 +160,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // 取得天氣預報
-app.get("/api/weather/:city", getCityWeather);
+app.get("/api/weather/city", getCityWeather);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
